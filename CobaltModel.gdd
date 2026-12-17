@@ -1,7 +1,14 @@
 
 extends Node3D
 
+var body_material: StandardMaterial3D
+
 func _ready():
+    body_material = StandardMaterial3D.new()
+    body_material.albedo_color = Color.WHITE
+    body_material.metallic = 0.45
+    body_material.roughness = 0.25
+
     create_car_body()
     create_windows()
     create_wheels()
@@ -17,21 +24,32 @@ func make_box(parent, box_size, pos, color):
 
     var material = StandardMaterial3D.new()
     material.albedo_color = color
+    material.metallic = 0.35
     part.material_override = material
 
     parent.add_child(part)
 
 func create_car_body():
-    make_box(self, Vector3(2.0, 0.55, 4.2),
-        Vector3(0, 0.65, 0), Color(0.12, 0.12, 0.14))
+    var mesh = BoxMesh.new()
+    mesh.size = Vector3(2.0, 0.55, 4.2)
 
-    make_box(self, Vector3(1.85, 0.55, 2.0),
-        Vector3(0, 1.15, -0.25), Color(0.12, 0.12, 0.14))
+    var body = MeshInstance3D.new()
+    body.mesh = mesh
+    body.position = Vector3(0, 0.65, 0)
+    body.material_override = body_material
+    add_child(body)
+
+    var roof = MeshInstance3D.new()
+    var roof_mesh = BoxMesh.new()
+    roof_mesh.size = Vector3(1.85, 0.55, 2.0)
+    roof.mesh = roof_mesh
+    roof.position = Vector3(0, 1.15, -0.25)
+    roof.material_override = body_material
+    add_child(roof)
 
 func create_windows():
-    var glass = Color(0.12, 0.3, 0.42, 0.85)
-
-    make_box(self, Vector3(1.72, 0.48, 1.65),
+    var glass = Color(0.08, 0.12, 0.17)
+    make_box(self, Vector3(1.72, 0.42, 1.65),
         Vector3(0, 1.17, -0.25), glass)
 
 func create_wheels():
@@ -46,10 +64,25 @@ func create_wheels():
             wheel.rotation_degrees.z = 90
             wheel.position = Vector3(x, 0.43, z)
 
-            var mat = StandardMaterial3D.new()
-            mat.albedo_color = Color(0.025, 0.025, 0.025)
-            wheel.material_override = mat
+            var tire = StandardMaterial3D.new()
+            tire.albedo_color = Color(0.025, 0.025, 0.025)
+            wheel.material_override = tire
             add_child(wheel)
+
+            var disk = MeshInstance3D.new()
+            var disk_mesh = CylinderMesh.new()
+            disk_mesh.top_radius = 0.25
+            disk_mesh.bottom_radius = 0.25
+            disk_mesh.height = 0.27
+            disk.mesh = disk_mesh
+            disk.rotation_degrees.z = 90
+            disk.position = Vector3(x * 1.01, 0.43, z)
+
+            var silver = StandardMaterial3D.new()
+            silver.albedo_color = Color(0.75, 0.75, 0.78)
+            silver.metallic = 0.8
+            disk.material_override = silver
+            add_child(disk)
 
 func create_lights():
     for x in [-0.7, 0.7]:
@@ -57,4 +90,4 @@ func create_lights():
             Vector3(x, 0.8, -2.12), Color(1, 1, 0.85))
 
         make_box(self, Vector3(0.4, 0.16, 0.08),
-            Vector3(x, 0.8, 2.12), Color(1, 0.05, 0.02))
+            Vector3(x, 0.8, 2.12), Color(1, 0.02, 0.02))
