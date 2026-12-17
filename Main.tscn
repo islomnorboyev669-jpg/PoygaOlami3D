@@ -1,7 +1,7 @@
 
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="Script" path="res://MobileControls.gd" id="2"]
+[ext_resource type="Script" path="res://FollowCamera.gd" id="3"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(100, 1, 100)
@@ -45,4 +45,9 @@ position = Vector3(0, 5, 9)
 rotation_degrees = Vector3(-20, 0, 0)
 current = true
 [node name="MobileControls" type="CanvasLayer" parent="."]
-script = ExtResource("2")
+script = ExtResource("3")
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 5, 9)
+rotation_degrees = Vector3(-20, 0, 0)
+current = true
+script = ExtResource("3")
