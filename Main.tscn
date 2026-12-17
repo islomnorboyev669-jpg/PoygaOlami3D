@@ -1,0 +1,43 @@
+
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="CarShape"]
+size = Vector3(2, 1, 4)
+
+[sub_resource type="BoxMesh" id="CarMesh"]
+size = Vector3(2, 1, 4)
+
+[node name="Main" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Car" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="CarMesh" type="MeshInstance3D" parent="Car"]
+mesh = SubResource("CarMesh")
+
+[node name="CarCollision" type="CollisionShape3D" parent="Car"]
+shape = SubResource("CarShape")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 5, 9)
+rotation_degrees = Vector3(-20, 0, 0)
+current = true
