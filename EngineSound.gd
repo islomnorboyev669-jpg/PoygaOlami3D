@@ -8,6 +8,9 @@ var car: Node3D
 
 func _ready():
     car = get_parent()
+    stream = load("res://ni Audio/engine_sound.ogg")
+    autoplay = false
+    play()
 
 func _process(_delta):
     if car == null:
@@ -17,12 +20,4 @@ func _process(_delta):
     var max_speed = max(float(car.get("max_speed")), 1.0)
 
     var ratio = clamp(speed / max_speed, 0.0, 1.0)
-
-    pitch_scale = lerpf(
-        min_pitch,
-        max_pitch,
-        ratio
-    )
-
-    if stream != null and not playing:
-        play()
+    pitch_scale = lerpf(min_pitch, max_pitch, ratio)
